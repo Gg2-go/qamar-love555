@@ -233,37 +233,4 @@ setInterval(update, 1000);
 })();
 </script>
 </body>
-</html> id="env" onclick="openEnvelope()"><div class="flap"></div><div class="seal">❤</div></div><p id="tapHint">اضغطي على الظرف ليفتح لكِ كلاماً من قلبي</p><div id="letter" class="hidden"><p class="letter">إلى قمري الحلو… ❤️
-
-يمكن ما بعرف كل مرة عبّر بالطريقة الصح، بس بدي تعرفي إنكِ غالية على قلبي أكثر مما تتخيّلين.
-
-وجودكِ بحياتي بيخلّي التفاصيل العادية أحلى، وصوتكِ قادر يغيّر مزاج يوم كامل.
-
-يا قمر، بتمنى أكون إلكِ أمان وفرح، مثل ما أنتِ إلي ضحكة وطمأنينة.
-
-من غدير… بكل الحب، إلكِ وبس ❤️</p><button class="btn" onclick="go(2)">كمّلي المفاجأة</button></div></div><button class="btn alt" onclick="go(0)">رجوع</button></section>
-<section class="page"><div class="kicker">الصفحة الثالثة · حكايتنا</div><h1>كم صارلنا؟ ⏳</h1><div class="panel"><div class="counter" id="days">—</div><p>يوماً من الحكاية التي أحبها</p><div class="datebox"><label for="date">تاريخ تعارفنا:</label><input id="date" type="date"><button class="btn" onclick="saveDate()">احفظي التاريخ</button></div><p style="font-size:.8rem">يمكنكِ إدخال التاريخ مرة واحدة، وسيُحفظ على هذا الجهاز.</p></div><button class="btn alt" onclick="go(1)">رجوع</button><button class="btn" onclick="go(3)">إلى الصفحة التالية ←</button></section>
-<section class="page"><div class="kicker">الصفحة الرابعة · سؤال من غدير</div><h1>بدي أسألك سؤال 🥹</h1><div class="panel"><div class="big-heart">💞</div><p style="font-size:1.3rem;font-weight:800">بتعرفي قديش بحبك يا قمر؟</p><button class="btn" onclick="answer(0)">قد السما؟</button><button class="btn alt" onclick="answer(1)">أكتر من النجوم؟</button><p id="answer" class="quote"></p></div><button class="btn alt" onclick="go(2)">رجوع</button><button class="btn" onclick="go(4)">كمّلي ❤️</button></section>
-<section class="page"><div class="kicker">الصفحة الخامسة · كلمات لا تنتهي</div><h1>كلمة من قلبي 💗</h1><div class="panel"><p id="quote" class="quote">اضغطي الزر لتصلكِ كلمة حب جديدة</p><button class="btn" onclick="newQuote()">كلمة ثانية يا قمري؟</button></div><button class="btn alt" onclick="go(3)">رجوع</button><button class="btn" onclick="go(5)">للمفاجأة الأخيرة ✨</button></section>
-<section class="page"><div class="kicker">الصفحة الأخيرة · من غدير إلى قمر</div><div class="big-heart">❤️</div><h1>أنتِ قمري دائماً</h1><div class="panel"><p class="letter">يا قمر…
-
-إذا كانت السماء مليئة بالنجوم، فأنتِ النور الذي أبحث عنه بينها.
-
-ما بدي من هالهدية غير إنها ترسم ابتسامة على وجهكِ، وتذكّركِ إن في قلباً اسمه غدير يحبكِ كثيراً.
-
-بجميع الأحوال… إنتِ إلي يا قمري ❤️❤️</p><p style="font-weight:900;color:#b9477c;font-size:1.3rem">من غدير إلى قمر، بكل الحب.</p></div><button class="btn" onclick="go(0)">إعادة الرحلة من البداية ↻</button></section>
-</main><button class="music" id="musicBtn" onclick="toggleMusic()">🎵 شغّلي اللحن</button>
-<script>
-let current=0,total=6;const pages=[...document.querySelectorAll('.page')];
-function startJourney(){document.getElementById('intro').classList.add('hide');go(0)}
-function go(n){current=Math.max(0,Math.min(total-1,n));pages.forEach((p,i)=>p.classList.toggle('active',i===current));document.getElementById('progress').textContent='الصفحة '+(current+1).toLocaleString('ar-EG')+' من '+total.toLocaleString('ar-EG');window.scrollTo({top:0,behavior:'smooth'});}
-function openEnvelope(){document.getElementById('env').classList.add('open');document.getElementById('letter').classList.remove('hidden');document.getElementById('tapHint').style.display='none';}
-function answer(n){document.getElementById('answer').textContent=n?'أكتر من كل نجوم السما… وأبعد من آخر مجرّة ❤️':'قد السما؟ السما إلها حدود، أما حبي إلكِ فما إله حدود 💗';}
-const quotes=['يا قمر، أنتِ أجمل صدفة صارت بعمري ❤️','ضحكتكِ بتخلّي الدنيا كلها تهون 🌷','لو كان للحنان اسم، كان اسمكِ قمر 💗','أنا وغدير؟ لا… أنا قلبي اختار قمر ❤️','كل ليلة فيها قمر بتذكّرني فيكِ 🌙','إنتِ مش بس حبيبتي، إنتِ أجمل تفاصيل أيامي 💌'];
-function newQuote(){let q=document.getElementById('quote');q.textContent=quotes[Math.floor(Math.random()*quotes.length)];q.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450});}
-let date=document.getElementById('date');date.value=localStorage.getItem('qamarStart')||'';function updateDays(){if(!date.value){document.getElementById('days').textContent='—';return;}let d=new Date(date.value+'T00:00:00'),now=new Date(),v=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-d)/86400000);document.getElementById('days').textContent=v>=0?v.toLocaleString('ar-EG'):'تاريخ غير صحيح';}
-function saveDate(){if(!date.value)return;localStorage.setItem('qamarStart',date.value);updateDays();}date.addEventListener('change',updateDays);updateDays();
-let ctx,playing=false,timeout,idx=0;function toggleMusic(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();let b=document.getElementById('musicBtn');if(playing){playing=false;clearTimeout(timeout);b.textContent='🎵 شغّلي اللحن';return;}playing=true;b.textContent='🔇 أوقفي اللحن';ctx.resume();melody();}
-function melody(){if(!playing)return;let ns=[523.25,659.25,783.99,659.25,587.33,698.46,659.25,523.25],o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=ns[idx++%ns.length];g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.42);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.45);timeout=setTimeout(melody,520);}
-setInterval(()=>{let e=document.createElement('span');e.className='particle';e.textContent=['♡','♥','✦','💗','✨'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(7+Math.random()*6)+'s';e.style.fontSize=(13+Math.random()*18)+'px';document.getElementById('particles').appendChild(e);setTimeout(()=>e.remove(),14000)},650);
-</script></body></html>
+</html>
